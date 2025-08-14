@@ -1,0 +1,36 @@
+log:
+  file: "snmp-agent.log" # ruta del archivo de log
+  level: "info" # trace | debug | info | warn | error
+
+trap:
+  bind: "0.0.0.0:1163" # dónde escuchar traps
+  v3_users: # usuarios/secretos para validar/decriptar traps v3
+    - username: "monitor"
+      auth_protocol: "sha1" # md5|sha1|sha224|sha256|sha384|sha512
+      auth_password: "authpass"
+      priv_protocol: "aes128" # des|aes128|aes192|aes256  (opcional)
+      priv_password: "privpass" # requerido si definís priv_protocol
+
+polling:
+  default_frequency_secs: 30
+  devices:
+    - name: "router1"
+      address: "127.0.0.1:1611"
+      version: "v2c"
+      community: "public"
+      oids:
+        - "1.3.6.1.2.1.1.3.0"
+        - "1.3.6.1.2.1.1.5.0"
+
+    - name: "core-switch"
+      address: "127.0.0.1:1612"
+      version: "v3"
+      v3:
+        username: "monitor"
+        auth_protocol: "sha1" # en tu app Rust es case-insensitive
+        auth_password: "authpass"
+        priv_protocol: "aes128"
+        priv_password: "privpass"
+      oids:
+        - "1.3.6.1.2.1.2.2.1.8.1"
+        - "1.3.6.1.2.1.1.3.0"

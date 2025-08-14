@@ -1,0 +1,17 @@
+[package]
+name = "rsnmp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+log = "0.4"
+simplelog = "0.12"
+time = { version = "0.3", features = ["macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+snmp2 = { version = "0.4", features = ["v3"] }
+
+# Si fallara el linkeo con OpenSSL en tu ambiente (sobre todo en contenedores),
+# descomenta lo siguiente:
+#openssl = { version = "0.10", features = ["vendored"] }
